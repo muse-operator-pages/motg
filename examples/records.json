@@ -1,0 +1,26 @@
+[
+  {
+    "content": {
+      "text": "Proof, not promise. Show the check that was run; label what it does not establish."
+    },
+    "kind": "preference",
+    "provenance": {
+      "by": "user",
+      "label": "MOTG-001 v0.1 example"
+    },
+    "record_id": "a1b2c3d4-e5f6-4a7b-8c9d-001122334455",
+    "recorded_at": "2026-12-28T17:39:00Z"
+  },
+  {
+    "content": {
+      "text": "MOTG levels are additive capability: L1 Portable, L2 BLAKE3 integrity, L3 Ed25519 authenticity, L4 XChaCha20-Poly1305 confidentiality."
+    },
+    "kind": "decision",
+    "provenance": {
+      "by": "user",
+      "label": "Dan direction 2026-12-28"
+    },
+    "record_id": "b2c3d4e5-f6a7-4b8c-9d0e-112233445566",
+    "recorded_at": "2026-12-28T17:39:00Z"
+  }
+]

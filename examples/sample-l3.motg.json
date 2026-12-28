@@ -1,0 +1,63 @@
+{
+  "authenticity": {
+    "algorithm": "ed25519",
+    "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "signature": "c99e174af46d738827a74538b363d109041a28d213afa858eb4ce647f7aeaa491e877dbd8d7dff08410b0ec2864dadac020632f47c7367cc674240dc6f540b0d",
+    "signer_label": "EXAMPLE ONLY - RFC 8032 test key, not an authority"
+  },
+  "declared_level": 3,
+  "format": 1,
+  "integrity": {
+    "algorithm": "blake3-256",
+    "manifest": {
+      "package_blake3": "0d07cba047ab1e27c5434417cb4ad642ca668b6c8228d0ed454bf72a209bc4b0",
+      "package_bytes": 1046,
+      "records": [
+        {
+          "blake3": "17b7cc49ad9c8d27405d2e737b26d1646de62bb00060bd5e08566c83470ee735",
+          "record_id": "a1b2c3d4-e5f6-4a7b-8c9d-001122334455"
+        },
+        {
+          "blake3": "f0ec438e9720f68670ec92f3b8f469e881bce6d2e418ebb13afce7b5e3b47edd",
+          "record_id": "b2c3d4e5-f6a7-4b8c-9d0e-112233445566"
+        }
+      ]
+    }
+  },
+  "motg": "MOTG-001",
+  "package": {
+    "created_at": "2026-12-28T17:39:00Z",
+    "declared_level": 1,
+    "format": 1,
+    "motg": "MOTG-001",
+    "owner_label": "optional human label",
+    "package_id": "6f1c2c3e-4a5b-4c6d-8e7f-112233445566",
+    "records": [
+      {
+        "content": {
+          "text": "Proof, not promise. Show the check that was run; label what it does not establish."
+        },
+        "kind": "preference",
+        "provenance": {
+          "by": "user",
+          "label": "MOTG-001 v0.1 example"
+        },
+        "record_id": "a1b2c3d4-e5f6-4a7b-8c9d-001122334455",
+        "recorded_at": "2026-12-28T17:39:00Z"
+      },
+      {
+        "content": {
+          "text": "MOTG levels are additive capability: L1 Portable, L2 BLAKE3 integrity, L3 Ed25519 authenticity, L4 XChaCha20-Poly1305 confidentiality."
+        },
+        "kind": "decision",
+        "provenance": {
+          "by": "user",
+          "label": "Dan direction 2026-12-28"
+        },
+        "record_id": "b2c3d4e5-f6a7-4b8c-9d0e-112233445566",
+        "recorded_at": "2026-12-28T17:39:00Z"
+      }
+    ],
+    "updated_at": "2026-12-28T17:39:00Z"
+  }
+}
