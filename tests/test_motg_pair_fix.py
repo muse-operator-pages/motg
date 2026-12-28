@@ -31,4 +31,18 @@ class PairFix(unittest.TestCase):
         spec=(ROOT/'MOTG-001-L3.md').read_text()
         self.assertNotIn('cannot be carried in the package by construction', spec)
         self.assertIn('could\n  carry a seed', spec)
+    def test_op_d_20261228_29_signer_label_seed_refused(self):
+        # exact, upper, embedded, separator-split: signer refuses all
+        for label in (SEED.hex(), SEED.hex().upper(), 'key:'+SEED.hex(),
+                      '-'.join(SEED.hex()[i:i+8] for i in range(0,64,8))):
+            with self.assertRaises(motg.MotgRefusal):
+                motg_l3.sign_package(copy.deepcopy(PKG), SEED, signer_label=label)
+        # validator refuses a foreign-signed seed-shaped label too
+        env=motg_l3.sign_package(copy.deepcopy(PKG), SEED, signer_label='Dan')
+        motg_l3.validate_envelope(env)  # clean control
+        bad=copy.deepcopy(env); bad['authenticity']['signer_label']=SEED.hex()
+        with self.assertRaises(motg.MotgRefusal): motg_l3.validate_envelope(bad)
+        # bidi/format chars refused; ordinary labels still sign
+        with self.assertRaises(motg.MotgRefusal):
+            motg_l3.sign_package(copy.deepcopy(PKG), SEED, signer_label='Dan\u202e')
 if __name__=='__main__': unittest.main()
