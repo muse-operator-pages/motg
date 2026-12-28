@@ -1,8 +1,8 @@
-# MOTG-001 v0.1 — L1 Portable package (proposed, sandbox)
+# MOTG-001 v0.1 — L1 Portable package (frozen)
 
-Memory on the Go. Owner: Operator Pages LLC. Status: proposed; this
+Memory on the Go. Owner: Operator Pages LLC. Status: frozen; this
 sandbox implements L1 only, reconciled to the Dec 28, 2026 locks.
-Not published. The product is not another AI; it is the continuity
+Published Dec 28, 2026 in muse-operator-pages/motg (authoritative repo). The product is not another AI; it is the continuity
 layer between them — memory the user carries on a USB drive or local
 device they control, moving between providers without surrendering
 ownership.

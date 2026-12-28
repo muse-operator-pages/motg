@@ -1,7 +1,7 @@
 # MOTG-001 v0.1 — L2 Integrity (proposed, sandbox, not frozen)
 
 Memory on the Go. Owner: Operator Pages LLC. Status: proposed sandbox,
-built Dec 28, 2026 after L1 retest passed 27/27. Not published, not
+built Dec 28, 2026 after L1 retest passed 27/27. Published Dec 28, 2026 in muse-operator-pages/motg, not
 frozen, not a product claim. L1 (`MOTG-001-L1.md`) is frozen and
 unchanged; L2 does not redefine the package — it hashes the exact L1
 canonical bytes and refuses on mismatch, per the locks.

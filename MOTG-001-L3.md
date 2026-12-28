@@ -2,7 +2,7 @@
 
 Memory on the Go. Owner: Operator Pages LLC. Status: proposed sandbox,
 built Dec 28, 2026 on Dan's order ("do l3 then wait on l4 but still
-publish" — publish held by his follow-up pick). Not published, not
+publish"). Published Dec 28, 2026 in muse-operator-pages/motg, not
 frozen, not a product claim. L1 (`MOTG-001-L1.md`) is frozen and
 unchanged; L2 (`MOTG-001-L2.md`) is proposed and unchanged. L3 does
 not redefine either — it signs the L2 envelope range with Ed25519.
@@ -152,4 +152,4 @@ key, labeled EXAMPLE ONLY — it is not an authority.
 L4's job, when Dan opens it, is XChaCha20-Poly1305 confidentiality
 with a user-held key: decrypt, then hold an L3 package, with the
 outer-signature rule from the locks. It is not built. Publish is
-held. L3 here is proposed, sandbox-verified only, not frozen.
+L3 here is proposed, sandbox-verified only, not frozen.
