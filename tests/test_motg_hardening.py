@@ -28,7 +28,8 @@ class HardeningTests(unittest.TestCase):
  def test_h03_timestamp_ascii_and_fraction(self):
   with self.assertRaises(motg.MotgRefusal):
    motg.validate_package(pkg(created_at="٢٠٢٦-12-28T17:39:00Z"))
-  motg.validate_package(pkg(created_at="2026-12-28T17:39:00.1234567Z"))
+  motg.validate_package(pkg(created_at="2026-12-28T17:39:00.1234567Z",
+                                  updated_at="2026-12-28T17:39:00.1234567Z"))
  def test_h04_tmp_symlink_cannot_redirect_save(self):
   with tempfile.TemporaryDirectory() as td:
    td=Path(td); victim=td/"victim.txt"; victim.write_text("VICTIM")
