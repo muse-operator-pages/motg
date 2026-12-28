@@ -67,7 +67,7 @@ signed/verified/encrypted/trusted fields anywhere.
   constant-time. L3 is still plaintext — never confidential.
 - Verified only by `tests/` (67 tests: 27 L1 + 14 L2 + 10 L2
   hardening + 16 L3; test count is not a defect count). No field
-  use, no provider importers, license TBD.
+  use, no provider importers, licenseproprietary.
 - Hardened Dec 28, 2026 within the frozen locks (adversarial
   fail-closed: symlink/FIFO/deep-nesting/bounded-read/0600);
   mapping and residuals in `HARDENING-2026-12-28.md` (L1),
