@@ -74,8 +74,8 @@ DOMAIN = b"MOTG-001 L3 Ed25519 signed range v1\n"
 MAX_L3_BYTES = motg_l2.MAX_L2_BYTES + 64 * 1024
 MAX_SIGNER_LABEL = 128
 
-_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
-_HEX128_RE = re.compile(r"^[0-9a-f]{128}$")
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}\Z")
+_HEX128_RE = re.compile(r"^[0-9a-f]{128}\Z")
 _ENVELOPE_KEYS = {"authenticity", "declared_level", "format",
                   "integrity", "motg", "package"}
 _AUTH_REQUIRED = {"algorithm", "public_key", "signature"}
@@ -215,8 +215,14 @@ def sign_package(pkg: dict, seed: bytes,
 def sign_envelope(l2_env: dict, seed: bytes,
                   signer_label: str | None = None) -> dict:
     """Add the authenticity block to a valid L2 envelope and sign.
-    The seed is used in memory only; it never enters the envelope."""
+    The signer does not add the seed; if the package content already
+    carries this seed (hex, either case), signing is refused."""
     motg_l2.validate_envelope(l2_env)
+    if isinstance(seed, (bytes, bytearray)) and len(seed) == 32:
+        carried = motg_l2._canonical_json_bytes(l2_env).lower()
+        if bytes(seed).hex().encode("ascii") in carried:
+            _refuse("package content carries the signing seed; "
+                    "remove it — L3 is plaintext")
     if signer_label is not None:
         _check_signer_label(signer_label)
     public = public_key_from_seed(seed)

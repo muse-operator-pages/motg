@@ -54,7 +54,7 @@ ALGORITHM = "blake3-256"
 # ~140 bytes per record x 10,000 records, so 8 MiB bounds the envelope.
 MAX_L2_BYTES = 8 * 1024 * 1024
 
-_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}\Z")
 _ENVELOPE_KEYS = {"declared_level", "format", "integrity", "motg", "package"}
 _INTEGRITY_KEYS = {"algorithm", "manifest"}
 _MANIFEST_REQUIRED = {"package_blake3", "package_bytes", "records"}

@@ -48,8 +48,13 @@ floats/nulls, exact keys — any other key is a reject):
   signed range (changing it invalidates the signature) but remains
   self-asserted: signing a label does not prove the label true.
 - No boolean `signed`/`verified`/`encrypted`/`trusted` fields.
-- **No private key field exists.** Extra keys are refused, so a
-  private seed cannot be carried in the package by construction.
+- **No private key field exists** and extra authenticity keys are
+  refused. That is not a guarantee a seed is absent: package
+  content (`content.text`/`content.data`) is user text and could
+  carry a seed someone pasted in. L3 is plaintext, so anyone with
+  the file could extract and use it. The signer refuses to sign a
+  package already carrying its own seed in hex; never put a seed
+  or any secret in package content.
 - Limits: inner package still frozen L1 (5 MiB / 10,000 records /
   64 KiB text); envelope cap is the L2 8 MiB cap + 64 KiB. Fail
   closed, no partial import.
@@ -104,7 +109,7 @@ level, not a defect. Do not put secrets in it.
 
 ## Keys
 
-Private keys live in separate seed files, never in a package:
+Private keys live in separate seed files, never in a package field or in package content:
 exactly 64 lowercase hex chars (32-byte seed) + one LF, created
 O_EXCL with mode 0600, never overwritten, symlink destinations
 refused. Loading refuses symlinks, non-regular files, bounded

@@ -2,8 +2,8 @@
 
 **Status: proposed sandbox, v0.1. L1 frozen (reconciled to the
 Dec 28, 2026 locks, retested 27/27 before L2 opened); L2 and L3
-proposed, not frozen. Published Dec 28, 2026 at Dan approval (L1-L3 only; L4 waits). Not
-published, not sold, not a product claim.**
+proposed, not frozen. Published Dec 28, 2026 at Dan approval
+(L1-L3 only; L4 waits). Not sold, not a product claim.**
 Owner: Operator Pages LLC. Spec: MOTG-001 (`MOTG-001-L1.md`,
 `MOTG-001-L2.md`, `MOTG-001-L3.md`).
 
@@ -35,7 +35,9 @@ signed/verified/encrypted/trusted fields anywhere.
 
 ## Rules
 
-- No cloud account, no particular LLM, no proprietary format.
+- No cloud account, no particular LLM, no proprietary format
+  (the package format is readable JSON; the code license is
+  proprietary — see LICENSE).
 - No silent modification of historical records: append-only history,
   corrections `supersedes` and the old record stays; same
   `package_id` with changed old-record bytes is refused, not merged
@@ -62,12 +64,15 @@ signed/verified/encrypted/trusted fields anywhere.
   different key verifies under that key; compare `public_key`
   (summary prints it plus its BLAKE3 fingerprint) with a trusted
   copy. signer_label is signed but self-asserted. Private seed
-  files live separately (0600, never in a package); key custody/
+  files live separately (0600, never in a package field or in
+  package content — content is user text and could carry a pasted
+  seed, which anyone with the plaintext file could extract; the
+  signer refuses its own seed in hex); key custody/
   rotation/revocation unspecified. Pure-Python Ed25519 is not
   constant-time. L3 is still plaintext — never confidential.
-- Verified only by `tests/` (67 tests: 27 L1 + 14 L2 + 10 L2
-  hardening + 16 L3; test count is not a defect count). No field
-  use, no provider importers, licenseproprietary.
+- Verified only by `tests/` (69 tests: 27 L1 + 14 L2 + 10 L2
+  hardening + 16 L3 + 2 pair-fix; test count is not a defect count). No field
+  use, no provider importers, license proprietary (see LICENSE).
 - Hardened Dec 28, 2026 within the frozen locks (adversarial
   fail-closed: symlink/FIFO/deep-nesting/bounded-read/0600);
   mapping and residuals in `HARDENING-2026-12-28.md` (L1),

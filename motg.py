@@ -56,10 +56,10 @@ MAX_TEXT_BYTES = 64 * 1024                   # 64 KiB of content.text (UTF-8)
 REGISTERED_KINDS = {"fact", "preference", "decision", "episode", "note", "correction"}
 
 _UUID4_RE = re.compile(
-    r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
-_KIND_RE = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
+_KIND_RE = re.compile(r"^[a-z][a-z0-9_]{0,31}\Z")
 _TS_RE = re.compile(
-    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z$")
+    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z\Z")
 
 _TOP_REQUIRED = {"created_at", "declared_level", "format", "motg",
                  "package_id", "records", "updated_at"}
