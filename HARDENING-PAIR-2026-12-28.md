@@ -15,5 +15,15 @@ No publish in this task.
   Regression test_op_d_20261228_28_*.
   Limit: a seed encoded/obfuscated, or another signer's seed in
   content, is not detected — never put secrets in MOTG content.
-Verified: python3 -B -m unittest discover -s tests -> 69 tests OK.
+Verified: python3 -B -m unittest discover -s tests -> 70 tests OK.
 Sample package_blake3 unchanged 0d07cba0...bc4b0 (full in summary).
+
+- OP-D-20261228-29 signer_label seed (break found after packaging,
+  Dan: "Fix-harden"): seed passed as signer_label signed authentic
+  and the extracted seed continued the history. Signer now screens
+  the label (exact/upper/embedded/separator-split hex); readers
+  refuse any seed-shaped label (64+ hex run) and control/format
+  (bidi/zero-width) characters. Regression
+  test_op_d_20261228_29_signer_label_seed_refused. Limit: an
+  encoded/obfuscated seed, or another signer's seed split below
+  the hex-run screen in content, is still not detected.

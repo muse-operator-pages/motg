@@ -67,11 +67,12 @@ signed/verified/encrypted/trusted fields anywhere.
   files live separately (0600, never in a package field or in
   package content — content is user text and could carry a pasted
   seed, which anyone with the plaintext file could extract; the
-  signer refuses its own seed in hex); key custody/
+  signer refuses its own seed in hex, in content or signer_label;
+  seed-shaped labels refused by readers too); key custody/
   rotation/revocation unspecified. Pure-Python Ed25519 is not
   constant-time. L3 is still plaintext — never confidential.
-- Verified only by `tests/` (69 tests: 27 L1 + 14 L2 + 10 L2
-  hardening + 16 L3 + 2 pair-fix; test count is not a defect count). No field
+- Verified only by `tests/` (70 tests: 27 L1 + 14 L2 + 10 L2
+  hardening + 16 L3 + 3 pair/label-fix; test count is not a defect count). No field
   use, no provider importers, license proprietary (see LICENSE).
 - Hardened Dec 28, 2026 within the frozen locks (adversarial
   fail-closed: symlink/FIFO/deep-nesting/bounded-read/0600);

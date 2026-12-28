@@ -53,6 +53,8 @@ from __future__ import annotations
 
 import argparse
 import copy
+import re
+import unicodedata
 import json
 import os
 import re
@@ -195,13 +197,24 @@ def _signed_range_bytes(env: dict) -> bytes:
     return DOMAIN + motg_l2._canonical_json_bytes(unsigned)
 
 
+_HEX_RUN_RE = re.compile(r"[0-9a-fA-F]{64,}")
+
+
 def _check_signer_label(value) -> None:
+    # OP-D-20261228-29: a label is a human name, never key material.
+    # Refuse seed-shaped hex (64+ run, either case, anywhere in the
+    # label) at validation too, so a foreign signer cannot embed a
+    # seed here and have this reader call it authentic. Format
+    # characters (bidi/zero-width) are refused: they can hide text.
     if not isinstance(value, str) or not value or \
             len(value) > MAX_SIGNER_LABEL or \
-            any(ord(c) < 0x20 or ord(c) == 0x7F for c in value):
+            any(ord(c) < 0x20 or ord(c) == 0x7F or
+                unicodedata.category(c) in ("Cf", "Zl", "Zp")
+                for c in value) or _HEX_RUN_RE.search(value):
         _refuse("authenticity.signer_label: must be a non-empty "
                 f"string of at most {MAX_SIGNER_LABEL} chars, "
-                "no control characters")
+                "no control/format characters, and never "
+                "seed-shaped hex (a label is not key material)")
 
 
 def sign_package(pkg: dict, seed: bytes,
@@ -216,15 +229,24 @@ def sign_envelope(l2_env: dict, seed: bytes,
                   signer_label: str | None = None) -> dict:
     """Add the authenticity block to a valid L2 envelope and sign.
     The signer does not add the seed; if the package content already
-    carries this seed (hex, either case), signing is refused."""
+    carries this seed (hex, either case), signing is refused.
+    OP-D-20261228-29: signer_label is screened the same way,
+    including separator-split hex, before it is added."""
     motg_l2.validate_envelope(l2_env)
-    if isinstance(seed, (bytes, bytearray)) and len(seed) == 32:
-        carried = motg_l2._canonical_json_bytes(l2_env).lower()
-        if bytes(seed).hex().encode("ascii") in carried:
-            _refuse("package content carries the signing seed; "
-                    "remove it — L3 is plaintext")
     if signer_label is not None:
         _check_signer_label(signer_label)
+    if isinstance(seed, (bytes, bytearray)) and len(seed) == 32:
+        seed_hex = bytes(seed).hex()
+        carried = motg_l2._canonical_json_bytes(l2_env).lower()
+        if seed_hex.encode("ascii") in carried:
+            _refuse("package content carries the signing seed; "
+                    "remove it — L3 is plaintext")
+        if signer_label is not None:
+            squashed = re.sub(r"[^0-9a-f]", "", signer_label.lower())
+            if seed_hex in squashed:
+                _refuse("authenticity.signer_label carries the "
+                        "signing seed; a label is not key material "
+                        "— L3 is plaintext")
     public = public_key_from_seed(seed)
     env = {
         "authenticity": {

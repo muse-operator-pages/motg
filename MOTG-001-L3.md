@@ -47,14 +47,18 @@ floats/nulls, exact keys — any other key is a reject):
 - `signer_label`, when present, is a human label. It is inside the
   signed range (changing it invalidates the signature) but remains
   self-asserted: signing a label does not prove the label true.
+  A label is never key material: seed-shaped hex (a run of 64+
+  hex chars) in `signer_label` is refused by signer and reader
+  alike, as are control/format (bidi, zero-width) characters.
 - No boolean `signed`/`verified`/`encrypted`/`trusted` fields.
 - **No private key field exists** and extra authenticity keys are
   refused. That is not a guarantee a seed is absent: package
   content (`content.text`/`content.data`) is user text and could
   carry a seed someone pasted in. L3 is plaintext, so anyone with
   the file could extract and use it. The signer refuses to sign a
-  package already carrying its own seed in hex; never put a seed
-  or any secret in package content.
+  package already carrying its own seed in hex, in content or in
+  `signer_label` (separator-split hex included); never put a seed
+  or any secret in package content or label.
 - Limits: inner package still frozen L1 (5 MiB / 10,000 records /
   64 KiB text); envelope cap is the L2 8 MiB cap + 64 KiB. Fail
   closed, no partial import.
